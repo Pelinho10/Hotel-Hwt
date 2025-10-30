@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepção HWT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --laranja: #FF8C00;
+            --laranja-claro: #FFA500;
+            --laranja-escuro: #E67E00;
+            --cinza: #333333;
+            --cinza-claro: #f4f4f4;
+            --cinza-medio: #e0e0e0;
+            --branco: #ffffff;
+            --verde: #4CAF50;
+            --vermelho: #F44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--cinza);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Tela de Login */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--laranja) 0%, var(--cinza) 100%);
+        }
+        
+        .login-container {
+            background-color: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .login-logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .logo-hwt {
+            color: var(--laranja);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .login-subtitle {
+            color: var(--cinza);
+            margin-bottom: 30px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--cinza-medio);
+        }
+        
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--cinza);
+            transition: all 0.3s;
+        }
+        
+        .login-tab.active {
+            color: var(--laranja);
+            border-bottom: 3px solid var(--laranja);
+        }
+        
+        .login-form {
+            display: none;
+        }
+        
+        .login-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--cinza);
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--cinza-medio);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--laranja);
+            box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.2);
+        }
+        
+        button {
+            background-color: var(--laranja);
+            color: var(--branco);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: var(--laranja-escuro);
+        }
+        
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--cinza);
+            border: 1px solid var(--cinza-medio);
+        }
+        
+        .secondary-btn:hover {
+            background-color: var(--cinza-claro);
+        }
+        
+        /* Sistema Principal */
+        #main-system {
+            display: none;
+        }
+        
+        header {
+            background-color: var(--branco);
+            color: var(--cinza);
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .user-name {
+            margin-right: 15px;
+            color: var(--cinza);
+        }
+        
+        .logout-btn {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            background-color: var(--cinza);
+        }
+        
+        .logout-btn:hover {
+            background-color: #555;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .logo-hwt {
+            color: var(--laranja);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            background-color: var(--cinza);
+            padding: 10px 0;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--laranja);
+        }
+        
+        .tab-content {
+            display: none;
+            margin-top: 20px;
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .quartos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quarto {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .quarto.disponivel {
+            background-color: #e8f5e9;
+            border-color: var(--verde);
+        }
+        
+        .quarto.ocupado {
+            background-color: #ffebee;
+            border-color: var(--vermelho);
+        }
+        
+        .quarto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .quarto-numero {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .quarto-status {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .quarto.disponivel .quarto-status {
+            color: var(--verde);
+        }
+        
+        .quarto.ocupado .quarto-status {
+            color: var(--vermelho);
+        }
+        
+        .quarto-pessoas {
+            font-size: 0.9rem;
+            color: var(--cinza);
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--laranja);
+            color: var(--branco);
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .alert {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--cinza);
+        }
+        
+        .checkout-btn {
+            background-color: var(--vermelho);
+            width: auto;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .andar-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .andar-btn {
+            width: auto;
+            margin: 0 5px;
+            padding: 8px 15px;
+        }
+        
+        .andar-btn.active {
+            background-color: var(--cinza);
+        }
+        
+        .quantidade-info {
+            display: inline-block;
+            background-color: var(--laranja);
+            color: var(--branco);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 25px;
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .edit-btn {
+            background-color: #2196F3;
+            width: auto;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .edit-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--cinza);
+            border-bottom: 2px solid var(--laranja);
+            padding-bottom: 8px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-dot.disponivel {
+            background-color: var(--verde);
+        }
+        
+        .status-dot.ocupado {
+            background-color: var(--vermelho);
+        }
+        
+        .hospede-secao {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--cinza-claro);
+            border-radius: 6px;
+        }
+        
+        .hospede-titulo {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--cinza);
+            border-bottom: 1px solid var(--cinza-medio);
+            padding-bottom: 5px;
+        }
+        
+        .time-inputs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .time-inputs .form-group {
+            flex: 1;
+        }
+        
+        .data-hora-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: var(--laranja);
+            color: var(--branco);
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        
+        .data-atual, .hora-atual {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-logo">
+                <span class="logo-hwt">Recepção HWT</span>
+            </div>
+            <div class="login-subtitle">Sistema de Gestão Hoteleira</div>
+            
+            <div class="login-tabs">
+                <button class="login-tab active" data-tab="login">Entrar</button>
+                <button class="login-tab" data-tab="register">Criar Usuário</button>
+            </div>
+            
+            <form id="login-form" class="login-form active">
+                <div class="form-group">
+                    <label for="login-username">Usuário</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                
+                <button type="submit">Entrar</button>
+            </form>
+            
+            <form id="register-form" class="login-form">
+                <div class="form-group">
+                    <label for="register-name">Nome Completo</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-username">Usuário</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmar Senha</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                
+                <button type="submit">Criar Usuário</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Sistema Principal -->
+    <div id="main-system" class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-hwt">Recepção HWT</span>
+            </div>
+            <div class="user-info">
+                <span class="user-name">Olá, <span id="current-user">Usuário</span></span>
+                <button class="logout-btn" id="logout-btn">Sair</button>
+            </div>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link" data-tab="quartos">Quartos <span id="quantidade-quartos" class="quantidade-info">0</span></a></li>
+                <li><a href="#" class="nav-link" data-tab="ocupados">Ocupados <span id="quantidade-hospedes" class="quantidade-info">0</span></a></li>
+                <li><a href="#" class="nav-link" data-tab="historico">Histórico</a></li>
+            </ul>
+        </nav>
+        
+        <div id="quartos" class="tab-content active">
+            <h2 class="page-title">Quartos</h2>
+            
+            <!-- Container para data e hora atual -->
+            <div class="data-hora-container">
+                <div class="data-atual" id="data-atual"></div>
+                <div class="hora-atual" id="hora-atual"></div>
+            </div>
+            
+            <div class="andar-selector">
+                <button class="andar-btn active" data-andar="terreo">Térreo</button>
+                <button class="andar-btn" data-andar="primeiro">Primeiro Andar</button>
+                <button class="andar-btn" data-andar="segundo">Segundo Andar</button>
+            </div>
+            <div id="quartos-container" class="quartos-grid">
+                <!-- Quartos serão carregados aqui via JavaScript -->
+            </div>
+        </div>
+        
+        <div id="ocupados" class="tab-content">
+            <h2 class="page-title">Ocupados</h2>
+            <table id="tabela-hospedes">
+                <thead>
+                    <tr>
+                        <th>Quarto</th>
+                        <th>Hóspedes</th>
+                        <th>Documentos</th>
+                        <th>Pessoas</th>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dados serão preenchidos via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="historico" class="tab-content">
+            <h2 class="page-title">Histórico</h2>
+            <table id="tabela-historico">
+                <thead>
+                    <tr>
+                        <th>Quarto</th>
+                        <th>Hóspedes</th>
+                        <th>Documentos</th>
+                        <th>Pessoas</th>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dados serão preenchidos via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal para detalhes do quarto -->
+    <div id="modal-quarto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Detalhes do Quarto</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modal-conteudo">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para editar check-in -->
+    <div id="modal-editar-checkin" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-editar-titulo">Editar Check-in</h3>
+                <span class="close close-editar">&times;</span>
+            </div>
+            <form id="editar-checkin-form">
+                <input type="hidden" id="editar-quarto">
+                
+                <div class="form-group">
+                    <label for="editar-status">Status do Quarto</label>
+                    <select id="editar-status" required>
+                        <option value="disponivel">Disponível</option>
+                        <option value="ocupado">Ocupado</option>
+                    </select>
+                </div>
+                
+                <div id="editar-campos-ocupado">
+                    <div class="form-group">
+                        <label for="editar-num-pessoas">Número de Pessoas (máx. 2)</label>
+                        <select id="editar-num-pessoas" required>
+                            <option value="1">1 Pessoa</option>
+                            <option value="2">2 Pessoas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="hospede-secao">
+                        <div class="hospede-titulo">Hóspede 1 (Principal)</div>
+                        <div class="form-group">
+                            <label for="editar-nome-hospede1">Nome Completo</label>
+                            <input type="text" id="editar-nome-hospede1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editar-documento1">Documento de Identificação</label>
+                            <input type="text" id="editar-documento1" required>
+                        </div>
+                    </div>
+                    
+                    <div id="editar-campos-hospede2" style="display: none;">
+                        <div class="hospede-secao">
+                            <div class="hospede-titulo">Hóspede 2</div>
+                            <div class="form-group">
+                                <label for="editar-nome-hospede2">Nome Completo</label>
+                                <input type="text" id="editar-nome-hospede2">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="editar-documento2">Documento de Identificação</label>
+                                <input type="text" id="editar-documento2">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editar-telefone">Telefone para Contato</label>
+                        <input type="tel" id="editar-telefone" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editar-data-entrada">Data de Entrada</label>
+                            <input type="date" id="editar-data-entrada" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editar-data-saida">Data de Saída</label>
+                            <input type="date" id="editar-data-saida" required>
+                        </div>
+                    </div>
+                    
+                    <div class="time-inputs">
+                        <div class="form-group">
+                            <label for="editar-hora-entrada">Hora de Entrada</label>
+                            <input type="time" id="editar-hora-entrada" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editar-hora-saida">Hora de Saída</label>
+                            <input type="time" id="editar-hora-saida" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit">Salvar Alterações</button>
+                <button type="button" class="secondary-btn" id="cancelar-edicao">Cancelar</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Dados iniciais
+        const quartos = {
+            terreo: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            primeiro: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123],
+            segundo: [200, 201, 202, 203, 204]
+        };
+        
+        let usuarios = JSON.parse(localStorage.getItem('usuariosHWT')) || [
+            { nome: "Administrador", usuario: "admin", senha: "admin123" }
+        ];
+        
+        let usuarioAtual = null;
+        let hospedesAtivos = JSON.parse(localStorage.getItem('hospedesAtivos')) || [];
+        let historico = JSON.parse(localStorage.getItem('historico')) || [];
+        let andarAtual = 'terreo';
+        let intervaloAtualizacao;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar se já existe um usuário logado
+            const usuarioSalvo = localStorage.getItem('usuarioAtualHWT');
+            if (usuarioSalvo) {
+                usuarioAtual = JSON.parse(usuarioSalvo);
+                mostrarSistemaPrincipal();
+            }
+            
+            // Configurar abas de login/cadastro
+            document.querySelectorAll('.login-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Ativar aba clicada
+                    document.querySelectorAll('.login-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Mostrar formulário correspondente
+                    document.querySelectorAll('.login-form').forEach(form => {
+                        form.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-form`).classList.add('active');
+                });
+            });
+            
+            // Configurar formulário de login
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                fazerLogin();
+            });
+            
+            // Configurar formulário de cadastro
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                criarUsuario();
+            });
+            
+            // Configurar botão de logout
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                fazerLogout();
+            });
+            
+            // Configurar datas mínimas
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('editar-data-entrada').min = hoje;
+            document.getElementById('editar-data-saida').min = hoje;
+            
+            // Configurar mudança de status no formulário de edição
+            document.getElementById('editar-status').addEventListener('change', function() {
+                const camposOcupado = document.getElementById('editar-campos-ocupado');
+                if (this.value === 'ocupado') {
+                    camposOcupado.style.display = 'block';
+                } else {
+                    camposOcupado.style.display = 'none';
+                }
+            });
+            
+            // Configurar mudança no número de pessoas
+            document.getElementById('editar-num-pessoas').addEventListener('change', function() {
+                const camposHospede2 = document.getElementById('editar-campos-hospede2');
+                if (this.value === '2') {
+                    camposHospede2.style.display = 'block';
+                    // Tornar campos obrigatórios
+                    document.getElementById('editar-nome-hospede2').required = true;
+                    document.getElementById('editar-documento2').required = true;
+                } else {
+                    camposHospede2.style.display = 'none';
+                    // Remover obrigatoriedade
+                    document.getElementById('editar-nome-hospede2').required = false;
+                    document.getElementById('editar-documento2').required = false;
+                }
+            });
+            
+            // Carregar dados iniciais
+            carregarQuartos();
+            carregarHospedesAtivos();
+            carregarHistorico();
+            atualizarQuantidades();
+            
+            // Configurar navegação por abas
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Esconder todas as abas
+                    document.querySelectorAll('.tab-content').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    
+                    // Mostrar a aba selecionada
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Configurar seletor de andar
+            document.querySelectorAll('.andar-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.andar-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    andarAtual = this.getAttribute('data-andar');
+                    carregarQuartos();
+                });
+            });
+            
+            // Configurar formulário de edição
+            document.getElementById('editar-checkin-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                salvarEdicaoCheckin();
+            });
+            
+            // Configurar botão de cancelar edição
+            document.getElementById('cancelar-edicao').addEventListener('click', function() {
+                document.getElementById('modal-editar-checkin').style.display = 'none';
+            });
+            
+            // Configurar modais
+            document.querySelector('.close').addEventListener('click', function() {
+                document.getElementById('modal-quarto').style.display = 'none';
+            });
+            
+            document.querySelector('.close-editar').addEventListener('click', function() {
+                document.getElementById('modal-editar-checkin').style.display = 'none';
+            });
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('modal-quarto')) {
+                    document.getElementById('modal-quarto').style.display = 'none';
+                }
+                if (e.target === document.getElementById('modal-editar-checkin')) {
+                    document.getElementById('modal-editar-checkin').style.display = 'none';
+                }
+            });
+        });
+
+        // Função para atualizar data e hora atual
+        function atualizarDataHora() {
+            const agora = new Date();
+            
+            // Formatar data (Brasil)
+            const dataFormatada = agora.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            // Formatar hora (Brasil)
+            const horaFormatada = agora.toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            // Atualizar elementos na página
+            document.getElementById('data-atual').textContent = `Data: ${dataFormatada}`;
+            document.getElementById('hora-atual').textContent = `Hora: ${horaFormatada}`;
+            
+            // Verificar se algum quarto precisa ser liberado automaticamente
+            verificarLiberacaoAutomatica();
+        }
+
+        // Função para verificar e liberar quartos automaticamente
+        function verificarLiberacaoAutomatica() {
+            const agora = new Date();
+            const dataAtual = agora.toISOString().split('T')[0];
+            const horaAtual = agora.toTimeString().split(' ')[0].substring(0, 5); // Formato HH:MM
+            
+            let quartosLiberados = false;
+            
+            // Verificar cada hóspede ativo
+            hospedesAtivos.forEach((hospede, index) => {
+                // Verificar se a data de saída é hoje ou anterior
+                if (hospede.saida <= dataAtual) {
+                    // Se for hoje, verificar se já passou do horário de saída
+                    if (hospede.saida === dataAtual) {
+                        if (hospede.horaSaida && horaAtual >= hospede.horaSaida) {
+                            // Liberar quarto automaticamente
+                            liberarQuartoAutomaticamente(hospede.quarto, index);
+                            quartosLiberados = true;
+                        }
+                    } else {
+                        // Se a data de saída já passou, liberar quarto
+                        liberarQuartoAutomaticamente(hospede.quarto, index);
+                        quartosLiberados = true;
+                    }
+                }
+            });
+            
+            // Se algum quarto foi liberado, atualizar a interface
+            if (quartosLiberados) {
+                carregarQuartos();
+                carregarHospedesAtivos();
+                atualizarQuantidades();
+            }
+        }
+
+        // Função para liberar quarto automaticamente
+        function liberarQuartoAutomaticamente(quarto, index) {
+            const hospede = hospedesAtivos[index];
+            
+            // Adicionar ao histórico
+            historico.push({
+                ...hospede,
+                checkout: new Date().toISOString().split('T')[0],
+                checkoutAutomatico: true
+            });
+            
+            // Remover dos hóspedes ativos
+            hospedesAtivos.splice(index, 1);
+            
+            // Salvar dados
+            salvarDados();
+            
+            console.log(`Quarto ${quarto} liberado automaticamente - Horário de saída atingido`);
+        }
+        
+        // Função para fazer login
+        function fazerLogin() {
+            const usuario = document.getElementById('login-username').value;
+            const senha = document.getElementById('login-password').value;
+            
+            const usuarioEncontrado = usuarios.find(u => u.usuario === usuario && u.senha === senha);
+            
+            if (usuarioEncontrado) {
+                usuarioAtual = usuarioEncontrado;
+                localStorage.setItem('usuarioAtualHWT', JSON.stringify(usuarioAtual));
+                mostrarSistemaPrincipal();
+            } else {
+                alert('Usuário ou senha incorretos!');
+            }
+        }
+        
+        // Função para criar usuário
+        function criarUsuario() {
+            const nome = document.getElementById('register-name').value;
+            const usuario = document.getElementById('register-username').value;
+            const senha = document.getElementById('register-password').value;
+            const confirmarSenha = document.getElementById('register-confirm-password').value;
+            
+            // Verificar se as senhas coincidem
+            if (senha !== confirmarSenha) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            // Verificar se o usuário já existe
+            if (usuarios.find(u => u.usuario === usuario)) {
+                alert('Este nome de usuário já está em uso!');
+                return;
+            }
+            
+            // Adicionar novo usuário
+            const novoUsuario = { nome, usuario, senha };
+            usuarios.push(novoUsuario);
+            localStorage.setItem('usuariosHWT', JSON.stringify(usuarios));
+            
+            alert('Usuário criado com sucesso! Faça login para continuar.');
+            
+            // Limpar formulário e voltar para a tela de login
+            document.getElementById('register-form').reset();
+            document.querySelector('.login-tab[data-tab="login"]').click();
+        }
+        
+        // Função para fazer logout
+        function fazerLogout() {
+            usuarioAtual = null;
+            localStorage.removeItem('usuarioAtualHWT');
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('main-system').style.display = 'none';
+            document.getElementById('login-form').reset();
+            
+            // Parar a atualização da data e hora
+            if (intervaloAtualizacao) {
+                clearInterval(intervaloAtualizacao);
+            }
+        }
+        
+        // Função para mostrar o sistema principal
+        function mostrarSistemaPrincipal() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-system').style.display = 'block';
+            document.getElementById('current-user').textContent = usuarioAtual.nome;
+            
+            // Iniciar atualização da data e hora
+            atualizarDataHora();
+            intervaloAtualizacao = setInterval(atualizarDataHora, 1000);
+        }
+        
+        // Função para carregar quartos na visualização
+        function carregarQuartos() {
+            const container = document.getElementById('quartos-container');
+            container.innerHTML = '';
+            
+            quartos[andarAtual].forEach(numero => {
+                const hospede = hospedesAtivos.find(h => h.quarto === numero);
+                const status = hospede ? 'ocupado' : 'disponivel';
+                const pessoasTexto = hospede ? `${hospede.numPessoas} pessoa${hospede.numPessoas > 1 ? 's' : ''}` : '';
+                
+                const quartoElement = document.createElement('div');
+                quartoElement.className = `quarto ${status}`;
+                quartoElement.innerHTML = `
+                    <div class="quarto-numero">${numero}</div>
+                    <div class="quarto-status">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="quarto-pessoas">${pessoasTexto}</div>
+                    <button class="edit-btn">Editar</button>
+                `;
+                
+                quartoElement.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('edit-btn')) {
+                        mostrarDetalhesQuarto(numero, hospede);
+                    }
+                });
+                
+                // Adicionar evento ao botão de edição
+                quartoElement.querySelector('.edit-btn').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    abrirEdicaoCheckin(numero, hospede);
+                });
+                
+                container.appendChild(quartoElement);
+            });
+            
+            atualizarQuantidades();
+        }
+        
+        // Função para carregar hóspedes ativos
+        function carregarHospedesAtivos() {
+            const tbody = document.querySelector('#tabela-hospedes tbody');
+            tbody.innerHTML = '';
+            
+            hospedesAtivos.forEach(hospede => {
+                const nomesHospedes = hospede.nomes ? hospede.nomes.join(', ') : hospede.nome;
+                const documentosHospedes = hospede.documentos ? hospede.documentos.join(', ') : hospede.documento;
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${hospede.quarto}</td>
+                    <td>${nomesHospedes}</td>
+                    <td>${documentosHospedes}</td>
+                    <td>${hospede.numPessoas}</td>
+                    <td>${formatarDataHora(hospede.entrada, hospede.horaEntrada)}</td>
+                    <td>${formatarDataHora(hospede.saida, hospede.horaSaida)}</td>
+                    <td>
+                        <button class="edit-btn" data-quarto="${hospede.quarto}">Editar</button>
+                        <button class="checkout-btn" data-quarto="${hospede.quarto}">Check-out</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+            
+            // Adicionar eventos aos botões de check-out
+            document.querySelectorAll('.checkout-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const quarto = parseInt(this.getAttribute('data-quarto'));
+                    fazerCheckout(quarto);
+                });
+            });
+            
+            // Adicionar eventos aos botões de edição
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                if (btn.getAttribute('data-quarto')) {
+                    btn.addEventListener('click', function() {
+                        const quarto = parseInt(this.getAttribute('data-quarto'));
+                        const hospede = hospedesAtivos.find(h => h.quarto === quarto);
+                        abrirEdicaoCheckin(quarto, hospede);
+                    });
+                }
+            });
+            
+            atualizarQuantidades();
+        }
+        
+        // Função para carregar histórico
+        function carregarHistorico() {
+            const tbody = document.querySelector('#tabela-historico tbody');
+            tbody.innerHTML = '';
+            
+            historico.forEach(estadia => {
+                const nomesHospedes = estadia.nomes ? estadia.nomes.join(', ') : estadia.nome;
+                const documentosHospedes = estadia.documentos ? estadia.documentos.join(', ') : estadia.documento;
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${estadia.quarto}</td>
+                    <td>${nomesHospedes}</td>
+                    <td>${documentosHospedes}</td>
+                    <td>${estadia.numPessoas}</td>
+                    <td>${formatarDataHora(estadia.entrada, estadia.horaEntrada)}</td>
+                    <td>${formatarDataHora(estadia.saida, estadia.horaSaida)}</td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+        
+        // Função para fazer check-out
+        function fazerCheckout(quarto) {
+            const hospedeIndex = hospedesAtivos.findIndex(h => h.quarto === quarto);
+            
+            if (hospedeIndex !== -1) {
+                const hospede = hospedesAtivos[hospedeIndex];
+                
+                // Mover para histórico
+                historico.push({
+                    ...hospede,
+                    checkout: new Date().toISOString().split('T')[0]
+                });
+                
+                // Remover dos hóspedes ativos
+                hospedesAtivos.splice(hospedeIndex, 1);
+                
+                salvarDados();
+                
+                // Atualizar visualizações
+                carregarQuartos();
+                carregarHospedesAtivos();
+                carregarHistorico();
+                
+                alert(`Check-out do quarto ${quarto} realizado com sucesso!`);
+            }
+        }
+        
+        // Função para abrir edição de check-in
+        function abrirEdicaoCheckin(quarto, hospede) {
+            const modal = document.getElementById('modal-editar-checkin');
+            const titulo = document.getElementById('modal-editar-titulo');
+            const camposOcupado = document.getElementById('editar-campos-ocupado');
+            const camposHospede2 = document.getElementById('editar-campos-hospede2');
+            
+            titulo.textContent = `Editar Quarto ${quarto}`;
+            
+            // Preencher formulário com dados existentes, se houver
+            document.getElementById('editar-quarto').value = quarto;
+            
+            if (hospede) {
+                document.getElementById('editar-status').value = 'ocupado';
+                camposOcupado.style.display = 'block';
+                
+                document.getElementById('editar-num-pessoas').value = hospede.numPessoas;
+                
+                // Preencher dados dos hóspedes
+                if (hospede.nomes && hospede.nomes.length > 0) {
+                    document.getElementById('editar-nome-hospede1').value = hospede.nomes[0];
+                    document.getElementById('editar-documento1').value = hospede.documentos ? hospede.documentos[0] : '';
+                    
+                    if (hospede.numPessoas > 1 && hospede.nomes.length > 1) {
+                        camposHospede2.style.display = 'block';
+                        document.getElementById('editar-nome-hospede2').value = hospede.nomes[1];
+                        document.getElementById('editar-documento2').value = hospede.documentos ? hospede.documentos[1] : '';
+                    } else {
+                        camposHospede2.style.display = 'none';
+                    }
+                } else {
+                    // Compatibilidade com dados antigos
+                    document.getElementById('editar-nome-hospede1').value = hospede.nome || '';
+                    document.getElementById('editar-documento1').value = hospede.documento || '';
+                    camposHospede2.style.display = 'none';
+                }
+                
+                document.getElementById('editar-telefone').value = hospede.telefone || '';
+                document.getElementById('editar-data-entrada').value = hospede.entrada || '';
+                document.getElementById('editar-data-saida').value = hospede.saida || '';
+                document.getElementById('editar-hora-entrada').value = hospede.horaEntrada || '14:00';
+                document.getElementById('editar-hora-saida').value = hospede.horaSaida || '12:00';
+            } else {
+                document.getElementById('editar-status').value = 'disponivel';
+                camposOcupado.style.display = 'none';
+                
+                // Limpar campos
+                document.getElementById('editar-num-pessoas').value = '1';
+                document.getElementById('editar-nome-hospede1').value = '';
+                document.getElementById('editar-documento1').value = '';
+                document.getElementById('editar-nome-hospede2').value = '';
+                document.getElementById('editar-documento2').value = '';
+                document.getElementById('editar-telefone').value = '';
+                
+                // Definir datas padrão
+                const hoje = new Date().toISOString().split('T')[0];
+                const amanha = new Date();
+                amanha.setDate(amanha.getDate() + 1);
+                const amanhaStr = amanha.toISOString().split('T')[0];
+                
+                document.getElementById('editar-data-entrada').value = hoje;
+                document.getElementById('editar-data-saida').value = amanhaStr;
+                document.getElementById('editar-hora-entrada').value = '14:00';
+                document.getElementById('editar-hora-saida').value = '12:00';
+                
+                camposHospede2.style.display = 'none';
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Função para salvar edição de check-in
+        function salvarEdicaoCheckin() {
+            const quarto = parseInt(document.getElementById('editar-quarto').value);
+            const status = document.getElementById('editar-status').value;
+            
+            const hospedeIndex = hospedesAtivos.findIndex(h => h.quarto === quarto);
+            
+            if (status === 'ocupado') {
+                const numPessoas = parseInt(document.getElementById('editar-num-pessoas').value);
+                const nomeHospede1 = document.getElementById('editar-nome-hospede1').value;
+                const documento1 = document.getElementById('editar-documento1').value;
+                const nomeHospede2 = document.getElementById('editar-nome-hospede2').value;
+                const documento2 = document.getElementById('editar-documento2').value;
+                const telefone = document.getElementById('editar-telefone').value;
+                const entrada = document.getElementById('editar-data-entrada').value;
+                const saida = document.getElementById('editar-data-saida').value;
+                const horaEntrada = document.getElementById('editar-hora-entrada').value;
+                const horaSaida = document.getElementById('editar-hora-saida').value;
+                
+                // Validar se a data de saída não é anterior à data de entrada
+                if (new Date(saida) < new Date(entrada)) {
+                    alert('A data de saída não pode ser anterior à data de entrada');
+                    return;
+                }
+                
+                // Coletar dados dos hóspedes
+                const nomes = [nomeHospede1];
+                const documentos = [documento1];
+                
+                if (numPessoas > 1) {
+                    if (!nomeHospede2 || !documento2) {
+                        alert('Por favor, preencha os dados do segundo hóspede');
+                        return;
+                    }
+                    nomes.push(nomeHospede2);
+                    documentos.push(documento2);
+                }
+                
+                // Atualizar ou adicionar hóspede
+                const hospede = {
+                    quarto,
+                    numPessoas,
+                    nomes,
+                    documentos,
+                    telefone,
+                    entrada,
+                    saida,
+                    horaEntrada,
+                    horaSaida
+                };
+                
+                if (hospedeIndex !== -1) {
+                    // Atualizar hóspede existente
+                    hospedesAtivos[hospedeIndex] = hospede;
+                } else {
+                    // Adicionar novo hóspede
+                    hospedesAtivos.push(hospede);
+                }
+            } else {
+                // Remover hóspede se existir
+                if (hospedeIndex !== -1) {
+                    hospedesAtivos.splice(hospedeIndex, 1);
+                }
+            }
+            
+            salvarDados();
+            
+            // Fechar modal
+            document.getElementById('modal-editar-checkin').style.display = 'none';
+            
+            // Atualizar visualizações
+            carregarQuartos();
+            carregarHospedesAtivos();
+            
+            // Mostrar mensagem de sucesso
+            alert('Alterações salvas com sucesso!');
+        }
+        
+        // Função para mostrar detalhes do quarto
+        function mostrarDetalhesQuarto(quarto, hospede) {
+            const modal = document.getElementById('modal-quarto');
+            const titulo = document.getElementById('modal-titulo');
+            const conteudo = document.getElementById('modal-conteudo');
+            
+            titulo.textContent = `Quarto ${quarto}`;
+            
+            if (hospede) {
+                const nomesHospedes = hospede.nomes ? hospede.nomes.join(', ') : hospede.nome;
+                const documentosHospedes = hospede.documentos ? hospede.documentos.join(', ') : hospede.documento;
+                
+                conteudo.innerHTML = `
+                    <div class="status-indicator">
+                        <div class="status-dot ocupado"></div>
+                        <span>Ocupado</span>
+                    </div>
+                    <p><strong>Hóspedes:</strong> ${nomesHospedes}</p>
+                    <p><strong>Documentos:</strong> ${documentosHospedes}</p>
+                    <p><strong>Telefone:</strong> ${hospede.telefone}</p>
+                    <p><strong>Número de pessoas:</strong> ${hospede.numPessoas}</p>
+                    <p><strong>Entrada:</strong> ${formatarDataHora(hospede.entrada, hospede.horaEntrada)}</p>
+                    <p><strong>Saída prevista:</strong> ${formatarDataHora(hospede.saida, hospede.horaSaida)}</p>
+                    <button class="edit-btn" style="margin-top: 15px;">Editar Check-in</button>
+                    <button class="checkout-btn" style="margin-top: 10px;">Fazer Check-out</button>
+                `;
+                
+                // Adicionar evento ao botão de check-out
+                conteudo.querySelector('.checkout-btn').addEventListener('click', function() {
+                    fazerCheckout(quarto);
+                    modal.style.display = 'none';
+                });
+                
+                // Adicionar evento ao botão de edição
+                conteudo.querySelector('.edit-btn').addEventListener('click', function() {
+                    modal.style.display = 'none';
+                    abrirEdicaoCheckin(quarto, hospede);
+                });
+            } else {
+                conteudo.innerHTML = `
+                    <div class="status-indicator">
+                        <div class="status-dot disponivel"></div>
+                        <span>Disponível</span>
+                    </div>
+                    <p>Este quarto está disponível para reserva.</p>
+                    <button class="edit-btn" style="margin-top: 15px;" onclick="document.getElementById('modal-quarto').style.display = 'none'; abrirEdicaoCheckin(${quarto}, null);">Fazer Check-in</button>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Função para atualizar quantidades
+        function atualizarQuantidades() {
+            const totalQuartos = quartos.terreo.length + quartos.primeiro.length + quartos.segundo.length;
+            const quartosOcupados = hospedesAtivos.length;
+            
+            document.getElementById('quantidade-quartos').textContent = totalQuartos;
+            document.getElementById('quantidade-hospedes').textContent = quartosOcupados;
+        }
+        
+        // Função para formatar data e hora
+        function formatarDataHora(dataString, horaString) {
+            if (!dataString) return '';
+            
+            const data = new Date(dataString);
+            const dataFormatada = data.toLocaleDateString('pt-BR');
+            
+            if (horaString) {
+                return `${dataFormatada} às ${horaString}`;
+            }
+            
+            return dataFormatada;
+        }
+        
+        // Função para salvar dados no localStorage
+        function salvarDados() {
+            localStorage.setItem('hospedesAtivos', JSON.stringify(hospedesAtivos));
+            localStorage.setItem('historico', JSON.stringify(historico));
+        }
+    </script>
+</body>
+</html>
